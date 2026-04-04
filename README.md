@@ -1,47 +1,58 @@
-# 🌧️ RainData - Historical Precipitation Data Explorer
+# 🌧️ RainData - Hydrological & Commodities Data Explorer
 
-Web application for accessing and downloading historical precipitation data in Brazil.
+Web application for accessing and analyzing historical precipitation data, hydrological statistics, and commodity prices in Brazil.
 
 ## 🚀 Key Features
 
 - **🗺️ Interactive Map:**
-  - Geospatial visualization of monitoring stations across Brazil.
+  - Geospatial visualization of monitoring stations across Brazil using Folium.
+  - State-level visualization of historical average prices for commodities (Soybean, Corn, Coffee, Sugarcane).
   - Intuitive navigation: click on a map point to view station details.
-  - Zoom and pan controls (Plotly).
 
-- **📊 Detailed Dashboard:**
-  - **Dynamic Filters:** Filter by year, month, date range, and operational status.
-  - **Interactive Charts:** Time-series precipitation analysis.
-  - **Metadata Display:** Station code, coordinates, and status.
+- **📊 Dataset Explorer:**
+  - Fast exploration of commodity price time-series datasets.
+  - Interactive line charts for price evolution by State.
+
+- **📈 Hydrological & SPI Analysis:**
+  - **Standardized Precipitation Index (SPI-1):** Detect drought and wet anomalies.
+  - **Commodities vs SPI:** Dual-axis charts comparing a State's average SPI vs local commodity prices over time, normalized for correlation analysis.
+
+- **🌍 Bilingual Support (i18n):**
+  - Fully translated interface supporting Portuguese (PT-BR) and English (EN).
 
 - **⚡ High Performance:**
   - Uses **Parquet** format for ultra-fast data loading.
-  - Optimized data pipeline (CSV to Parquet conversion).
 
-- **📥 Export:** Download filtered data in CSV format.
+- **📥 Export:** Download charts (.png) and filtered datasets (.csv).
 
 ## 📡 Data Source
 
-The meteorological data used in this project is extracted from **BDMEP** (Banco de Dados Meteorológicos para Ensino e Pesquisa), provided by **INMET** (National Institute of Meteorology - Brazil).
+- **Climate Data:** Extracted from **BDMEP** (Banco de Dados Meteorológicos para Ensino e Pesquisa), provided by **INMET** (National Institute of Meteorology - Brazil).
+- **Commodities Data:** Historical price series for Brazilian states (60kg bags / metric units).
 
 ## 🛠️ Tech Stack
 
 - **Language:** Python 3.12
 - **Framework:** [Streamlit](https://streamlit.io/)
-- **Data Processing:** Pandas, PyArrow
-- **Visualization:** Plotly Express
+- **Data Processing:** Pandas, NumPy
+- **Scientific Analysis:** SciPy (Statistical distributions, GEV, Gamma)
+- **Visualization:** Plotly Express, Plotly Graph Objects, Matplotlib, Folium
 
 ## 📂 Project Structure
 
 ```text
 raindata/
-├── app.py                # Application entry point (Navigation)
-├── convert.ipynb         # ETL Notebook (Metadata extraction & Parquet conversion)
+├── app.py                # Application entry point & Navigation
+├── src/
+│   ├── functions/        # Core logic (data cleaning, hydrology, statistics, charts)
+│   └── utils/            # Utilities (i18n translations, wakeup script)
 ├── pages/
-│   ├── home.py           # Home Page (Map)
-│   └── raindata.py       # Analysis Page (Charts & Filters)
-├── rain_datasets/        # Raw input CSV files
-├── metadata_estacoes.parquet # Generated metadata file
+│   ├── home.py                   # Map and spatial overview
+│   ├── explorer_page.py          # Commodities time-series explorer
+│   └── data_analysis_page.py     # Hydrological statistics & SPI vs Commodities
+├── data/
+│   ├── rain/             # Parquet files for stations
+│   └── commodities/      # Parquet files for agricultural commodities
 └── requirements.txt      # Project dependencies
 ```
 
